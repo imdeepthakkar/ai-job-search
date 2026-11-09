@@ -46,6 +46,8 @@ Invoke this skill when the user wants to:
 bun run skills/jobbank-search/cli/src/cli.ts search [flags]
 ```
 
+Query syntax: double quotes inside the argument make an exact phrase, word order included (e.g. `--key '"product owner"'`); single quotes are ignored; no OR.
+
 Key flags:
 - `--key <text>` — keyword search (title, company, keyword)
 - `--exclude <text>` — exclude keywords from results
