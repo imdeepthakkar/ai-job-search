@@ -48,10 +48,29 @@ The framework encodes career guidance best practices, including structured evalu
 
 ### 1. Fork and clone
 
+**For your own job search**, start from a private copy:
+
+```bash
+gh repo clone ai-job-search-dev/ai-job-search
+cd ai-job-search
+git remote rename origin upstream
+gh repo create ai-job-search --private --source=. --remote=origin --push
+gh repo set-default <your-github-username>/ai-job-search
+```
+
+**To contribute changes back**, fork instead:
+
 ```bash
 gh repo fork MadsLorentzen/ai-job-search --clone
 cd ai-job-search
 ```
+
+> [!IMPORTANT]
+> **A fork of this repo is always public** — GitHub does not allow private forks of
+> public repositories — and `/setup` (step 3 below) writes your personal data (name,
+> contact details, employment history, salary expectations) into **tracked** files.
+> Fork only to contribute. Updates work the same way from a private copy; see
+> [SETUP.md section 8](SETUP.md#8-pulling-upstream-updates-into-your-fork).
 
 ### 2. Install job search tools
 
