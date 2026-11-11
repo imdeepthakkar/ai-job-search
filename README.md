@@ -284,6 +284,99 @@ The framework supports two distinct modes of job searching:
 
 To get the most from this, invest time during `/setup` in describing not just your experience, but what energized you, what drained you, and what you'd want more of. This context directly shapes how the system evaluates fit and which roles it surfaces during `/scrape`.
 
+## File structure
+
+<details>
+<summary>Show the repository layout</summary>
+
+```
+ai-job-search/
+├── CLAUDE.md                          # Main candidate profile + workflow rules
+├── .claude/
+│   ├── commands/
+│   │   ├── apply.md                   # /apply workflow (drafter-reviewer)
+│   │   ├── setup.md                   # /setup onboarding (documents folder, CV import, or interview)
+│   │   ├── expand.md                  # /expand competency enrichment from documents and online presence
+│   │   ├── add-template.md            # /add-template register custom templates (LaTeX, Typst, ...)
+│   │   ├── add-portal.md              # /add-portal generate a job-portal search skill for your market
+│   │   ├── rank.md                    # /rank triage scraped jobs into a ranked shortlist
+│   │   ├── outcome.md                 # /outcome record application results, archive materials
+│   │   ├── gmail-sync.md              # /gmail-sync auto-detect application status from Gmail
+│   │   ├── interview.md               # /interview stage-specific prep pack + mock interview
+│   │   ├── html-report.md             # /html-report generate application tracker dashboard
+│   │   ├── notion-sync.md             # /notion-sync one-way pipeline view in a Notion database
+│   │   └── reset.md                   # /reset wipe profile data or documents folder
+│   ├── skills/
+│   │   ├── job-application-assistant/  # Core application skill
+│   │   │   ├── SKILL.md               # Skill definition
+│   │   │   ├── 01-candidate-profile.md # Your education, experience, skills
+│   │   │   ├── 02-behavioral-profile.md# PI/DISC/personality assessment
+│   │   │   ├── 03-writing-style.md    # Tone, structure, do's and don'ts
+│   │   │   ├── 04-job-evaluation.md   # Scoring framework for job fit
+│   │   │   ├── 05-cv-templates.md     # LaTeX CV structure + tailoring rules
+│   │   │   ├── 06-cover-letter-templates.md # LaTeX cover letter templates
+│   │   │   └── 07-interview-prep.md   # STAR examples + interview framework
+│   │   ├── job-scraper/               # Job search orchestration
+│   │   └── upskill/                   # /upskill skill gap analysis and learning plan
+│   └── settings.json                  # Claude Code permissions (shared, scoped)
+├── .agents/skills/                    # Job portal CLI tools
+│   ├── jobbank-search/                # Akademikernes Jobbank (Denmark)
+│   ├── jobdanmark-search/             # Jobdanmark.dk (Denmark)
+│   ├── jobindex-search/               # Jobindex.dk (Denmark)
+│   ├── jobnet-search/                 # Jobnet.dk (Denmark, government portal)
+│   ├── linkedin-search/               # LinkedIn public job listings (country-agnostic)
+│   └── freehire-search/               # freehire.me tech job aggregator (multi-market, REST API)
+├── assets/                            # README artwork (Pip the mascot, animated SVG diagrams)
+├── cv/
+│   └── main_example.tex               # moderncv LaTeX template
+├── cover_letters/
+│   ├── cover.cls                      # Custom cover letter LaTeX class
+│   ├── cover_example.tex              # Example cover letter (structural reference + CI smoke test)
+│   └── OpenFonts/                     # Lato + Raleway fonts
+├── templates/                         # Custom templates registered via /add-template
+│   └── README.md                      # Folder layout instructions
+├── documents/                         # Career source materials for /setup Path A and /expand
+│   ├── README.md                      # Folder layout instructions
+│   ├── cv/                            # Master CV (PDF or .tex)
+│   ├── linkedin/                      # LinkedIn profile export (PDF)
+│   ├── diplomas/                      # Degree certificates and transcripts
+│   ├── references/                    # Reference letters
+│   └── applications/                  # Past application records (<company>_<role>/)
+├── .github/workflows/ci.yml           # CI: LaTeX smoke compiles, skill lint, CLI typechecks
+├── .github/workflows/release.yml      # Weekly SemVer release from merged PR titles (skipped on forks)
+├── .github/workflows/upstream-watch.yml  # Weekly upstream triage into a rolling issue (reports only)
+├── salary_lookup.py                   # Salary benchmarking tool (BYO data)
+├── tools/
+│   ├── check_framework_version.py     # CI check: framework_version bumped when skill files change
+│   ├── check_upstream_updates.py      # Preview which personalized files an upstream update touches
+│   ├── convert_salary_excel.py        # Convert salary Excel to JSON
+│   ├── fetch_page.py                  # GET-only browser-header retry for 403s (robots.txt enforced)
+│   ├── install_portal_clis.py         # Install every discovered portal CLI (bun install)
+│   ├── job_key.py                     # Canonical job key (company + title slug) shared by /scrape and /rank
+│   ├── lint_skills.py                 # CI lint for skills, commands, settings.json
+│   ├── page_decode.py                 # Decode a saved page by its declared charset (EUC-KR, Shift_JIS, ...)
+│   ├── posting_guard.py               # Integrity gate: strip hidden text, flag injection-shaped lines
+│   ├── rank_state.py                  # /rank state: candidates, deadline sweep, apply scores to seen_jobs.json
+│   ├── robots_check.py                # Gate the browser-header retry against robots.txt
+│   ├── scrape_state.py                # /scrape state: candidates, store, history over seen_jobs.json
+│   ├── security_guards.py             # CI guards: permission allow/ask/deny, skill grants, gitignore, manifests
+│   ├── upstream_triage.py             # Sort upstream commits into worth-reviewing vs probably-skip
+│   ├── verify_layout.py               # Measure a compiled PDF's page layout (holes, orphans, footer collisions)
+│   ├── verify_pdf.py                  # Verify a compiled PDF's page count and extractable text
+│   └── README_SALARY_TOOL.md          # Salary tool setup instructions
+├── job_scraper/                       # Scraper state (seen jobs, results)
+├── gmail_sync/                        # /gmail-sync state (processed message IDs, last sync date)
+├── upskill/                           # /upskill report output (markdown reports per run)
+├── job_search_tracker.csv             # Application tracking spreadsheet
+└── SETUP.md                           # Detailed setup guide
+```
+
+</details>
+
+## Contributing
+
+Thinking about a PR? Read [CONTRIBUTING.md](CONTRIBUTING.md) first - it explains what gets merged, what lives in forks, and why.
+
 ## Acknowledgements
 
 - [Mikkel Krogholm](https://github.com/mikkelkrogsholm) ([skills repo](https://github.com/mikkelkrogsholm/skills)) for the job search CLI skills
