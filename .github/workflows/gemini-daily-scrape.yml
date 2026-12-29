@@ -20,7 +20,7 @@ defaults:
 jobs:
   scrape:
     runs-on: 'ubuntu-latest'
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: 'write'
       id-token: 'write'
@@ -45,13 +45,18 @@ jobs:
 
       - name: 'Install scraper dependencies'
         run: |-
-          cd .agents/skills/jobindex-search/cli && bun install
-          cd ../../jobbank-search/cli && bun install
+          for dir in jobindex-search jobbank-search jobnet-search jobdanmark-search freehire-search; do
+            if [ -f ".agents/skills/$dir/cli/package.json" ]; then
+              (cd ".agents/skills/$dir/cli" && bun install)
+            fi
+          done
 
       - name: 'Execute Job Searches'
         id: 'run_searches'
+        env:
+          GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
         run: |-
-          echo "🔍 Running job searches..."
+          echo "🔍 Running job searches across Jobindex, Jobnet, Jobdanmark, and Freehire..."
           TEMP_DIR="${{ github.workspace }}/.temp"
           mkdir -p "$TEMP_DIR"
           
@@ -64,37 +69,47 @@ jobs:
           RESULTS_FILE="$TEMP_DIR/all_results.json"
           echo "[]" > "$RESULTS_FILE"
           
-          SCRAPER_DIR="${{ github.workspace }}/.agents/skills/jobindex-search/cli"
-          cd "$SCRAPER_DIR"
+          run_portal_query() {
+            local portal="$1"
+            local cli_dir="$2"
+            shift 2
+            echo "[$portal] Searching..."
+            if bun --cwd "$cli_dir" run src/cli.ts "$@" > "$TEMP_DIR/tmp_res.json" 2> "$TEMP_DIR/scraper_err.log"; then
+              if [ -s "$TEMP_DIR/tmp_res.json" ]; then
+                jq -s '.[0] + (.[1].results // [])' "$RESULTS_FILE" "$TEMP_DIR/tmp_res.json" > "$TEMP_DIR/merged.json"
+                mv "$TEMP_DIR/merged.json" "$RESULTS_FILE"
+              fi
+            else
+              echo "❌ [$portal] Error:"
+              cat "$TEMP_DIR/scraper_err.log"
+            fi
+          }
           
           while IFS= read -r query; do
             [ -z "$query" ] && continue
-            echo "Searching for: $query"
-            
-            # Search via jobindex-cli
-            bun run src/cli.ts search --query "$query" --jobage 7 --limit 20 > "$TEMP_DIR/tmp_res.json" 2> "$TEMP_DIR/scraper_err.log" || {
-              echo "❌ Error searching for $query. Log content:"
-              cat "$TEMP_DIR/scraper_err.log"
-              continue
-            }
-            
-            # Merge results into the main results file
-            if [ -s "$TEMP_DIR/tmp_res.json" ]; then
-              jq -s '.[0] + .[1].results' "$RESULTS_FILE" "$TEMP_DIR/tmp_res.json" > "$TEMP_DIR/merged.json"
-              mv "$TEMP_DIR/merged.json" "$RESULTS_FILE"
-            fi
-
-            # Add a small delay
-            sleep 2
+            echo "=== Query: $query ==="
+            run_portal_query "jobindex" "${{ github.workspace }}/.agents/skills/jobindex-search/cli" search --query "$query" --jobage 7 --limit 20
+            run_portal_query "jobnet" "${{ github.workspace }}/.agents/skills/jobnet-search/cli" search --search-string "$query" --limit 20 --format json
+            run_portal_query "jobdanmark" "${{ github.workspace }}/.agents/skills/jobdanmark-search/cli" search --text "$query" --limit 20 --format json
+            run_portal_query "freehire" "${{ github.workspace }}/.agents/skills/freehire-search/cli" search --query "$query" --country DK --jobage 14 --limit 20 --format json
+            sleep 1
           done <<< "$QUERIES"
           
-          cd "${{ github.workspace }}"
-          # Deduplicate results by ID
-          jq 'unique_by(.id)' "$RESULTS_FILE" > "$TEMP_DIR/unique_results.json"
+          # Deduplicate results by ID (fall back to URL when id is absent)
+          jq 'unique_by(.id // .url)' "$RESULTS_FILE" > "$TEMP_DIR/unique_results.json"
           
           COUNT=$(jq 'length' "$TEMP_DIR/unique_results.json")
           echo "✅ Found $COUNT total unique jobs."
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          
+          if [ "$COUNT" -eq 0 ]; then
+            echo "❌ 0 jobs fetched across all portals. Opening alert issue and failing workflow."
+            gh issue create \
+              --title "⚠️ Daily Job Scrape Failed: 0 Jobs Fetched ($(date +'%Y-%m-%d'))" \
+              --body "The scheduled daily job scrape fetched **0 jobs** across Jobindex, Jobnet, Jobdanmark, and Freehire. Check the workflow run logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+              --repo "${{ github.repository }}" || true
+            exit 1
+          fi
 
       - name: 'Filter New Jobs'
         id: 'filter_jobs'
@@ -104,6 +119,9 @@ jobs:
           COUNT=$(jq 'length' "${{ github.workspace }}/.temp/unique_results.json")
           echo "✅ Found $COUNT new unseen jobs."
           echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+
+      - name: 'Remove stale report'
+        run: rm -f scrape_report.md
 
       - name: 'Run Gemini Analysis'
         if: steps.run_searches.outputs.count != '0' && steps.filter_jobs.outputs.count != '0'
