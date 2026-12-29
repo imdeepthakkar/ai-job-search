@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper]{article}
+
+% ==============================================================================
+% Slate Executive Single-Column CV Template
+% Engine: lualatex (MiKTeX / TeX Live)
+% Layout: Clean single-column, ATS-friendly, centered header, triangle bullets
+% ==============================================================================
+
+\usepackage[top=1.15cm, bottom=1.15cm, left=1.35cm, right=1.35cm]{geometry}
+\usepackage[default]{lato}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% --- Color Palette ---
+\definecolor{slateprimary}{HTML}{2B4159}
+\definecolor{bodytext}{HTML}{222222}
+\definecolor{mutedtext}{HTML}{4A5568}
+\definecolor{rulegray}{HTML}{B0BCC8}
+
+% --- Global Typography & Layout ---
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{bodytext}
+\linespread{1.12}
+
+\hypersetup{
+    colorlinks=false,
+    pdfborder={0 0 0},
+    pdftitle={[YOUR_NAME] - CV}
+}
+
+% --- Section Heading Style ---
+\titleformat{\section}
+    {\normalfont\fontsize{10.5}{12}\selectfont\bfseries\color{slateprimary}}
+    {}
+    {0pt}
+    {\MakeUppercase}
+    [\vspace{2pt}{\color{rulegray}\hrule height 0.7pt}\vspace{4pt}]
+\titlespacing*{\section}{0pt}{10pt}{2pt}
+
+% --- Bullet List Style (small triangle marker) ---
+\newcommand{\cvbullet}{\raisebox{0.18ex}{\tiny\color{slateprimary}$\blacktriangleright$}}
+\setlist[itemize]{
+    label=\cvbullet,
+    leftmargin=1.3em,
+    labelsep=0.5em,
+    topsep=2pt,
+    partopsep=0pt,
+    itemsep=2pt,
+    parsep=0pt
+}
+
+% --- Helper Macros ---
+\newcommand{\cvsep}{\hspace{5pt}{\color{rulegray}\textbar}\hspace{5pt}}
+
+% Work Experience Entry: {Title}{Dates}{Company, Location}
+\newcommand{\cvrole}[3]{%
+    \needspace{4\baselineskip}%
+    \textbf{\fontsize{10}{12}\selectfont\color{bodytext}#1}\hfill{\fontsize{9.5}{11.5}\selectfont\textit{\color{mutedtext}#2}}\par
+    {\fontsize{9.5}{11.5}\selectfont\textit{\color{mutedtext}#3}}\par
+    \vspace{1pt}
+}
+
+% Project Entry: {Project Name}{Tools: Tool 1 | Tool 2}
+\newcommand{\cvproject}[2]{%
+    \needspace{4\baselineskip}%
+    \textbf{\fontsize{10}{12}\selectfont\color{bodytext}#1}\hfill{\fontsize{9}{11}\selectfont\textit{\color{mutedtext}#2}}\par
+    \vspace{1pt}
+}
+
+% Education Entry: {Degree}{Institution, Location}{Dates}
+\newcommand{\cvedu}[3]{%
+    \textbf{\color{bodytext}#1}\hspace{4pt}{\color{rulegray}\textbar}\hspace{4pt}{\color{bodytext}#2}\hfill{\fontsize{9.5}{11.5}\selectfont\textit{\color{mutedtext}#3}}\par
+}
+
+% Certification Entry: {Name}{Year (may be empty)}
+\newcommand{\cvcert}[2]{%
+    {\color{bodytext}#1}\hfill\textbf{\color{bodytext}#2}\par
+    \vspace{1.5pt}
+}
+
+% Competency Line: {Category}{Skills}
+\newcommand{\cvskill}[2]{%
+    \textbf{\color{bodytext}#1:} {\color{bodytext}#2}\par
+    \vspace{1.5pt}
+}
+
+% ==============================================================================
+\begin{document}
+
+% --- Centered Header Block ---
+\begin{center}
+    {\fontsize{24}{28}\selectfont\bfseries\color{slateprimary}[YOUR_NAME]}\\[4pt]
+    {\fontsize{10.5}{13}\selectfont\bfseries\color{bodytext}[YOUR_HEADLINE_ITEM_1]\cvsep[YOUR_HEADLINE_ITEM_2]\cvsep[YOUR_HEADLINE_ITEM_3]}\\[4pt]
+    {\fontsize{9}{11}\selectfont\color{mutedtext}%
+        {\color{slateprimary}\faPhone*}\hspace{3pt}[YOUR_PHONE]%
+        \cvsep
+        {\color{slateprimary}\faEnvelope}\hspace{3pt}\href{mailto:[YOUR_EMAIL]}{[YOUR_EMAIL]}%
+        \cvsep
+        {\color{slateprimary}\faLinkedin}\hspace{3pt}\href{[YOUR_LINKEDIN_URL]}{[YOUR_LINKEDIN_DISPLAY]}%
+        \cvsep
+        {\color{slateprimary}\faGithub}\hspace{3pt}\href{[YOUR_GITHUB_URL]}{[YOUR_GITHUB_DISPLAY]}%
+    }
+\end{center}
+\vspace{2pt}
+
+% --- 1. Professional Summary ---
+\section{Professional Summary}
+[YOUR_PROFESSIONAL_SUMMARY]
+
+% --- 2. Core Competencies ---
+\section{Core Competencies}
+\cvskill{[CATEGORY_1]}{[SKILLS_1]}
+\cvskill{[CATEGORY_2]}{[SKILLS_2]}
+\cvskill{[CATEGORY_3]}{[SKILLS_3]}
+
+% --- 3. Work Experience ---
+\section{Work Experience}
+
+\cvrole{[ROLE_TITLE_1]}{[START_1] -- [END_1]}{[COMPANY_1], [LOCATION_1]}
+\begin{itemize}
+    \item [BULLET_1_WITH_BOLD_METRICS]
+    \item [BULLET_2_WITH_BOLD_METRICS]
+    \item [BULLET_3_WITH_BOLD_METRICS]
+\end{itemize}
+
+\vspace{6pt}
+
+\cvrole{[ROLE_TITLE_2]}{[START_2] -- [END_2]}{[COMPANY_2], [LOCATION_2]}
+\begin{itemize}
+    \item [BULLET_1]
+    \item [BULLET_2]
+\end{itemize}
+
+% --- 4. Key Projects ---
+\section{Key Projects}
+
+\cvproject{[PROJECT_NAME_1]}{Tools: [TOOL_1] | [TOOL_2] | [TOOL_3]}
+\begin{itemize}
+    \item [PROJECT_BULLET_1]
+    \item [PROJECT_BULLET_2]
+\end{itemize}
+
+% --- 5. Education ---
+\section{Education}
+\cvedu{[DEGREE_1]}{[INSTITUTION_1], [LOCATION_1]}{[EDU_START_1] -- [EDU_END_1]}
+
+% --- 6. Certifications ---
+\section{Certifications}
+\cvcert{[CERT_1]}{[YEAR_1]}
+\cvcert{[CERT_2]}{[YEAR_2]}
+
+% --- 7. Languages Known ---
+\section{Languages Known}
+\textbf{[LANG_1]:} [PROF_1]\cvsep\textbf{[LANG_2]:} [PROF_2]
+
+% --- 8. Additional Information ---
+\section{Additional Information}
+\textbf{Achievements:} [ACHIEVEMENTS]\par
+\vspace{1.5pt}
+\textbf{Availability:} [AVAILABILITY]\cvsep\textbf{Location:} [LOCATION]
+
+\end{document}
