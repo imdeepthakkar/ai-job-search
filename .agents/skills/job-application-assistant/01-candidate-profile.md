@@ -9,7 +9,7 @@
 * **Email:** deep2297@gmail.com
 * **LinkedIn:** linkedin.com/in/imdeepthakkar/
 * **GitHub:** github.com/imdeepthakkar
-* **Portfolio:** imdeepthakkar.github.io/deepthakkar/
+* **Portfolio:** https://www.deepthakkar.dk/
 * **Languages:** English (Full Professional), Danish (Elementary), Hindi (Full Professional), Gujarati (Native)
 * **Work Authorization:** Valid Danish Work Permit (via Tata Consultancy Services; requires employer transfer / new work permit upon job change)
 * **Notice Period:** 90 days from resignation (open to negotiating an earlier release/buyout)
@@ -22,6 +22,7 @@ Senior Technical Lead and Solution Architect with over 16 years of experience sp
 
 * **AI \& SDLC:** GitHub Copilot, Azure AI, Claude (Claude Code), MCP (Model Context Protocol), AI CLI integrations, Automated Workflows, Context Engineering, Prompt Engineering.
 * **Java Ecosystem:** Spring Boot, Microservices, REST API Design, Java Enterprise, Hibernate.
+* **Programming Languages:** Java, Python, SQL.
 * **Cloud Architecture:** Microsoft Azure (Expert), AWS, IBM Cloud, Cloud-Native Systems Design.
 * **Infrastructure \& DevOps:** Kubernetes, Docker, Terraform (Expert), Azure DevOps, Jenkins, GitLab CI/CD, GitHub Actions.
 * **Databases \& Messaging:** Oracle, SQL Server, Apache Kafka.

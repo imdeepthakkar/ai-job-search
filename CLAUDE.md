@@ -16,7 +16,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 - **Languages:** English (Full Professional), Danish (Elementary), Hindi, Gujarati
 - **Current Role:** Technical Lead & Solution Architect at TCS (Mastercard)
 - **LinkedIn:** linkedin.com/in/imdeepthakkar
-- **Portfolio:** imdeepthakkar.github.io/deepthakkar/
+- **Portfolio:** https://www.deepthakkar.dk/
 
 ### Core Expertise
 - **AI-Augmented Engineering:** Pioneer in leveraging AI CLI tools (Claude Code) to automate SDLC workflows, autonomous debugging, and context engineering.
@@ -35,7 +35,7 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 
 ### Education & Certifications
 - **B.E. in Information Technology** (2006-2010) - Rungta College of Engineering & Technology, India
-- **Key Certifications:** Microsoft Azure Solutions Architect Expert, Azure AI Engineer Associate, Azure AI Transformation Leader, PSM I, Lean Six Sigma Green Belt, Oracle Certified Java Programmer.
+- **Key Certifications:** Anthropic Claude Certified Associate - Foundations (CCAO-F), Microsoft Azure Solutions Architect Expert, Azure AI Engineer Associate, Azure AI Transformation Leader, PSM I, Lean Six Sigma Green Belt, Oracle Certified Java Programmer.
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv and ATS-optimized styles)

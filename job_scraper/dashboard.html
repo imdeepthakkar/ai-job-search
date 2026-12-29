@@ -244,9 +244,15 @@
                 </div>
             </div>
             
-            <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 0.5rem;">
+            <div id="instaboxStatusBox" style="display: none; margin-top: 0.75rem; padding: 0.75rem; border-radius: 8px; background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.85rem;"></div>
+            
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem; flex-wrap: wrap;">
                 <button class="btn btn-secondary" id="closeModalBtn2">Cancel</button>
-                <button class="btn btn-primary" id="copyCodeBtn">Copy CLI Command</button>
+                <button class="btn btn-secondary" id="copyCodeBtn">Copy CLI Command</button>
+                <button class="btn btn-primary" id="runInstaboxBtn">Run on Instabox</button>
+            </div>
+            <div style="text-align: right; margin-top: 0.4rem;">
+                <a href="#" id="resetInstaboxLink" style="font-size: 0.75rem; color: #94a3b8; text-decoration: none;">Configure Instabox runner</a>
             </div>
         </div>
     </div>
@@ -614,11 +620,132 @@
             render();
         }
 
+        let currentApplyUrl = '';
+        let instaboxPollTimer = null;
+
         window.showApplyModal = function(url) {
+            currentApplyUrl = url;
             const cmd = `/apply ${url}`;
             modalCommandText.textContent = cmd;
+            const box = document.getElementById('instaboxStatusBox');
+            if (box) { box.style.display = 'none'; box.innerHTML = ''; }
+            if (instaboxPollTimer) { clearInterval(instaboxPollTimer); instaboxPollTimer = null; }
             applyModalOverlay.classList.add('active');
         }
+
+        function getInstaboxConfig(forcePrompt) {
+            let baseUrl = (localStorage.getItem('instabox_runner_url') || '').replace(/\/+$/, '');
+            let token = localStorage.getItem('instabox_runner_token') || '';
+            if (forcePrompt || !baseUrl) {
+                const u = prompt('Instabox Runner HTTPS URL (e.g. https://apply.deepthakkar.dk):', baseUrl);
+                if (u === null) return null;
+                baseUrl = u.trim().replace(/\/+$/, '');
+                if (!baseUrl) return null;
+                localStorage.setItem('instabox_runner_url', baseUrl);
+            }
+            if (forcePrompt || !token) {
+                const t = prompt('Instabox Runner Bearer Token (APPLY_RUNNER_TOKEN):', token);
+                if (t === null) return null;
+                token = t.trim();
+                if (!token) return null;
+                localStorage.setItem('instabox_runner_token', token);
+            }
+            return { baseUrl, token };
+        }
+
+        function renderInstaboxStatus(box, text, links, isError) {
+            box.style.display = 'block';
+            box.innerHTML = '';
+            const msg = document.createElement('div');
+            msg.style.color = isError ? '#f87171' : '#e2e8f0';
+            msg.textContent = text;
+            box.appendChild(msg);
+            if (Array.isArray(links) && links.length > 0) {
+                const wrap = document.createElement('div');
+                wrap.style.marginTop = '0.5rem';
+                wrap.style.display = 'flex';
+                wrap.style.flexWrap = 'wrap';
+                wrap.style.gap = '0.6rem';
+                links.forEach((href, idx) => {
+                    if (!/^https:\/\/drive\.google\.com\//.test(href)) return;
+                    const a = document.createElement('a');
+                    a.href = href;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.style.color = '#38bdf8';
+                    a.style.fontWeight = 'bold';
+                    a.textContent = idx === 0 ? 'Open CV (Drive)' : idx === 1 ? 'Open Cover Letter (Drive)' : `Drive File ${idx + 1}`;
+                    wrap.appendChild(a);
+                });
+                box.appendChild(wrap);
+            }
+        }
+
+        document.getElementById('resetInstaboxLink')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            getInstaboxConfig(true);
+            showToast('Instabox runner settings saved locally.');
+        });
+
+        document.getElementById('runInstaboxBtn')?.addEventListener('click', async () => {
+            if (!currentApplyUrl) return;
+            const cfg = getInstaboxConfig(false);
+            if (!cfg) return;
+            const box = document.getElementById('instaboxStatusBox');
+            renderInstaboxStatus(box, 'Queueing /apply on Instabox VM...', [], false);
+            try {
+                const res = await fetch(`${cfg.baseUrl}/api/apply`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${cfg.token}`
+                    },
+                    body: JSON.stringify({ url: currentApplyUrl })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    renderInstaboxStatus(box, `Error (${res.status}): ${data.error || 'request failed'}`, [], true);
+                    return;
+                }
+                const runId = data.run_id;
+                renderInstaboxStatus(box, `Queued on Instabox (run ${runId}). Waiting for agy...`, [], false);
+                if (instaboxPollTimer) clearInterval(instaboxPollTimer);
+                instaboxPollTimer = setInterval(async () => {
+                    try {
+                        const pr = await fetch(`${cfg.baseUrl}/api/runs/${encodeURIComponent(runId)}`, {
+                            headers: { 'Authorization': `Bearer ${cfg.token}` }
+                        });
+                        const st = await pr.json();
+                        if (!pr.ok) {
+                            renderInstaboxStatus(box, `Polling error (${pr.status}): ${st.error || 'failed'}`, [], true);
+                            clearInterval(instaboxPollTimer);
+                            instaboxPollTimer = null;
+                            return;
+                        }
+                        if (st.status === 'queued') {
+                            renderInstaboxStatus(box, `Queued on Instabox (run ${runId})...`, [], false);
+                        } else if (st.status === 'running') {
+                            renderInstaboxStatus(box, `Running /apply on Instabox (run ${runId}) — drafting & compiling PDFs...`, [], false);
+                        } else if (st.status === 'done') {
+                            clearInterval(instaboxPollTimer);
+                            instaboxPollTimer = null;
+                            const links = st.drive_links || [];
+                            renderInstaboxStatus(box, links.length ? `Done! Run ${runId} finished and uploaded to Google Drive:` : `Done! Run ${runId} finished.`, links, false);
+                        } else if (st.status === 'failed') {
+                            clearInterval(instaboxPollTimer);
+                            instaboxPollTimer = null;
+                            renderInstaboxStatus(box, `Failed (run ${runId}): ${st.error || 'unknown error'}`, st.drive_links || [], true);
+                        }
+                    } catch (err) {
+                        renderInstaboxStatus(box, `Network error while polling: ${err.message}`, [], true);
+                        clearInterval(instaboxPollTimer);
+                        instaboxPollTimer = null;
+                    }
+                }, 4000);
+            } catch (err) {
+                renderInstaboxStatus(box, `Could not reach Instabox runner: ${err.message}`, [], true);
+            }
+        });
 
         // Render card layouts
         function render() {
