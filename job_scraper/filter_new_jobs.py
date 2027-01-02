@@ -96,6 +96,28 @@ def main():
         with open(INPUT_FILE, "w", encoding="utf-8") as f:
             json.dump(filtered_jobs, f, indent=2, ensure_ascii=False)
         print(f"Updated {INPUT_FILE} with new jobs list.")
+
+        # Write a compact summary for Gemini CLI (avoids blowing past 250K TPM free-tier quota)
+        sorted_jobs = sorted(
+            filtered_jobs,
+            key=lambda j: (j.get("date") or ""),
+            reverse=True,
+        )[:50]
+        compact = [
+            {
+                "title": j.get("title"),
+                "company": j.get("company") or "Unknown Company",
+                "location": j.get("location"),
+                "date": j.get("date"),
+                "deadline": j.get("deadline"),
+                "url": j.get("url"),
+            }
+            for j in sorted_jobs
+        ]
+        compact_path = os.path.join(WORKSPACE_DIR, ".temp", "gemini_candidates.json")
+        with open(compact_path, "w", encoding="utf-8") as f:
+            json.dump(compact, f, indent=2, ensure_ascii=False)
+        print(f"Wrote {len(compact)} compact candidate(s) to {compact_path}.")
     except Exception as e:
         print(f"Error saving filtered jobs: {e}")
 

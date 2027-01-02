@@ -124,6 +124,7 @@ jobs:
         run: rm -f scrape_report.md
 
       - name: 'Run Gemini Analysis'
+        id: 'gemini_analysis'
         if: steps.run_searches.outputs.count != '0' && steps.filter_jobs.outputs.count != '0'
         uses: 'google-github-actions/run-gemini-cli@v0'
         env:
@@ -141,47 +142,72 @@ jobs:
           google_api_key: '${{ secrets.GOOGLE_API_KEY }}'
           workflow_name: 'gemini-scrape'
           prompt: |-
-            Analyze these job postings against the candidate profile in `CLAUDE.md`.
-            Deduplicate against `job_scraper/seen_jobs.json` and `job_search_tracker.csv`.
-            
-            **Profile:**
+            You are evaluating pre-filtered, unseen job postings for Deep Thakkar.
+            Already-seen and already-applied jobs have ALREADY been filtered out by Python.
+            Do NOT call any tools, do NOT try to read or write files, and do NOT ask questions.
+            Return ONLY the final Markdown report directly in your response.
+
+            **Candidate Profile:**
             !{cat CLAUDE.md}
-            
-            **Seen Jobs:**
-            !{cat job_scraper/seen_jobs.json || echo '{"seen": {}}'}
-            
-            **Tracker:**
-            !{cat job_search_tracker.csv || echo "id,company,role,status"}
-            
-            **New Scraped Jobs:**
-            !{cat .temp/unique_results.json}
-            
-            **Task:**
-            1. Filter out jobs already in Seen Jobs or Tracker.
-            2. For the remaining jobs, perform a quick fit assessment (High/Medium/Low).
-            3. Generate a Markdown report saved to `scrape_report.md`.
-            4. Update `job_scraper/seen_jobs.json` with all new jobs and save it.
-            5. Use a single turn. Do not ask for more info.
+
+            **Pre-Filtered New Jobs (compact summary, up to 50 newest):**
+            !{cat .temp/gemini_candidates.json}
+
+            **Output format (Markdown):**
+            1. Brief summary line (total evaluated, High/Medium/Low counts).
+            2. A Markdown table sorted by fit (High first): `| Fit | Title | Company | Location | Deadline | URL |`.
+            3. Short bullet highlights for the top High-match roles (why they match and what to check).
           settings: |-
             {
               "tools": {
-                "core": [
-                  "run_shell_command(cat)",
-                  "run_shell_command(echo)",
-                  "run_shell_command(ls)"
-                ]
+                "core": []
               }
             }
 
-      - name: 'Check for report and create issue'
+      - name: 'Save report, record seen jobs, and create issue'
         id: 'notify'
+        if: steps.run_searches.outputs.count != '0' && steps.filter_jobs.outputs.count != '0'
         env:
           GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+          GEMINI_REPORT: '${{ steps.gemini_analysis.outputs.summary }}'
         run: |-
-          if [ -f "scrape_report.md" ]; then
+          if [ -n "$GEMINI_REPORT" ]; then
+            printf '%s\n' "$GEMINI_REPORT" > scrape_report.md
             REPORT_TITLE="💼 New Job Matches - $(date +'%Y-%m-%d')"
             gh issue create --title "$REPORT_TITLE" --body-file "scrape_report.md" --repo "${{ github.repository }}"
           fi
+          python - <<'PY'
+          import datetime, json, os, re
+          seen_path = "job_scraper/seen_jobs.json"
+          cand_path = ".temp/gemini_candidates.json"
+          if os.path.exists(cand_path):
+              data = json.load(open(seen_path, encoding="utf-8")) if os.path.exists(seen_path) else {"seen": {}}
+              seen = data.setdefault("seen", {})
+              today = datetime.date.today().isoformat()
+              def slug(t):
+                  t = (t or "unknown").lower().replace("æ","ae").replace("ø","oe").replace("å","aa")
+                  return re.sub(r"[\s-]+", "-", re.sub(r"[^a-z0-9\s-]", "", t)).strip("-")
+              added = 0
+              for j in json.load(open(cand_path, encoding="utf-8")):
+                  comp = j.get("company") or "Unknown Company"
+                  title = j.get("title") or "Unknown"
+                  key = f"{slug(comp)}-{slug(title)}"[:60]
+                  if key not in seen:
+                      seen[key] = {
+                          "title": title,
+                          "company": comp,
+                          "url": j.get("url") or "",
+                          "first_seen": today,
+                          "posted_date": (j.get("date") or "")[:10] or None,
+                          "deadline": (j.get("deadline") or "")[:10] or None,
+                          "fit": "pending",
+                          "status": "new",
+                          "source": "gh-actions-cli",
+                      }
+                      added += 1
+              json.dump(data, open(seen_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+              print(f"Recorded {added} new job(s) in {seen_path}.")
+          PY
 
       - name: 'Compile Dashboard Data'
         env:
