@@ -123,6 +123,30 @@ jobs:
       - name: 'Remove stale report'
         run: rm -f scrape_report.md
 
+      - name: 'Build Gemini Prompt'
+        id: 'build_prompt'
+        if: steps.run_searches.outputs.count != '0' && steps.filter_jobs.outputs.count != '0'
+        run: |-
+          {
+            echo 'prompt<<EOF_PROMPT_9f3c'
+            echo 'You are evaluating pre-filtered, unseen job postings for Deep Thakkar.'
+            echo 'Already-seen and already-applied jobs have ALREADY been filtered out by Python.'
+            echo 'Do NOT call any tools, do NOT try to read or write files, and do NOT ask questions.'
+            echo 'Return ONLY the final Markdown report directly in your response.'
+            echo ''
+            echo '**Candidate Profile:**'
+            cat CLAUDE.md
+            echo ''
+            echo '**Pre-Filtered New Jobs (compact summary, up to 50 newest):**'
+            cat .temp/gemini_candidates.json
+            echo ''
+            echo '**Output format (Markdown):**'
+            echo '1. Brief summary line (total evaluated, High/Medium/Low counts).'
+            echo '2. A Markdown table sorted by fit (High first): `| Fit | Title | Company | Location | Deadline | URL |`.'
+            echo '3. Short bullet highlights for the top High-match roles (why they match and what to check).'
+            echo 'EOF_PROMPT_9f3c'
+          } >> "$GITHUB_OUTPUT"
+
       - name: 'Run Gemini Analysis'
         id: 'gemini_analysis'
         if: steps.run_searches.outputs.count != '0' && steps.filter_jobs.outputs.count != '0'
@@ -141,22 +165,7 @@ jobs:
           gemini_model: 'gemini-3.5-flash-lite'
           google_api_key: '${{ secrets.GOOGLE_API_KEY }}'
           workflow_name: 'gemini-scrape'
-          prompt: |-
-            You are evaluating pre-filtered, unseen job postings for Deep Thakkar.
-            Already-seen and already-applied jobs have ALREADY been filtered out by Python.
-            Do NOT call any tools, do NOT try to read or write files, and do NOT ask questions.
-            Return ONLY the final Markdown report directly in your response.
-
-            **Candidate Profile:**
-            !{cat CLAUDE.md}
-
-            **Pre-Filtered New Jobs (compact summary, up to 50 newest):**
-            !{cat .temp/gemini_candidates.json}
-
-            **Output format (Markdown):**
-            1. Brief summary line (total evaluated, High/Medium/Low counts).
-            2. A Markdown table sorted by fit (High first): `| Fit | Title | Company | Location | Deadline | URL |`.
-            3. Short bullet highlights for the top High-match roles (why they match and what to check).
+          prompt: '${{ steps.build_prompt.outputs.prompt }}'
           settings: |-
             {
               "tools": {
