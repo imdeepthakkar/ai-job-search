@@ -10853,6 +10853,456 @@
       "first_seen": "2026-10-15",
       "fit": "low",
       "status": "new"
+    },
+    "emagine-group-angular-uiux-developer-banking-experience-upgr": {
+      "title": "Angular UI/UX Developer – Banking Experience Upgrade",
+      "company": "emagine Group",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-02",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "agc-biologics-as-compliance-specialist-facility-compliance-q": {
+      "title": "Compliance Specialist, Facility Compliance & Qualification",
+      "company": "AGC Biologics A/S",
+      "url": "https://jobnet.dk/find-job/ca150ba0-73e5-46d5-9d01-3f0037b5f514",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-02",
+      "deadline": "2027-01-31",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "emagine-group-frontend-angular-developers-for-ui-ux-uplift": {
+      "title": "Frontend Angular Developers for UI / UX Uplift",
+      "company": "emagine Group",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-02",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "udviklings-og-forenklingsstyrelsen-erfaren-og-struktureret-k": {
+      "title": "Erfaren og struktureret kontrol- og compliance-medarbejder",
+      "company": "Udviklings- og Forenklingsstyrelsen",
+      "url": "https://www.jobindex.dk/jobannonce/h1722177",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-02",
+      "deadline": "2027-01-03",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "udviklings-og-forenklingsstyrelsen-erfaren-driftsmedarbejder": {
+      "title": "Erfaren driftsmedarbejder til Integrationsplatforme",
+      "company": "Udviklings- og Forenklingsstyrelsen",
+      "url": "https://www.jobindex.dk/jobannonce/h1722281",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-02",
+      "deadline": "2027-01-03",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "semco-maritime-network-telecom-engineer": {
+      "title": "Network & Telecom Engineer",
+      "company": "Semco Maritime",
+      "url": "https://jobdanmark.dk/job/network-telecom-engineer",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-02",
+      "deadline": "2027-01-23",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "ku-sund-teilum-kbh-oe-systemadministrator-til-retsmedicinsk-": {
+      "title": "Systemadministrator til Retsmedicinsk Institut",
+      "company": "KU - SUND - TEILUM - Kbh Ø",
+      "url": "https://www.jobindex.dk/jobannonce/r14176095",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-02",
+      "deadline": "2027-01-16",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "itconnect-senior-frontend-developer-net-and-blazor": {
+      "title": "Senior Frontend Developer (.NET and Blazor)",
+      "company": "ITConnect",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-02",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "ox-security-global-head-of-account-management": {
+      "title": "Global Head of Account Management",
+      "company": "OX Security",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "vital-partners-go-architect-solution-architect": {
+      "title": "Go Architect / Solution Architect",
+      "company": "Vital Partners",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "epona-as-head-of-engineering-vejle-denmark-hybrid": {
+      "title": "Head of Engineering Vejle Denmark (hybrid)",
+      "company": "Epona A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1713608",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "grundfos-as-manufacturing-process-engineer": {
+      "title": "Manufacturing Process Engineer",
+      "company": "Grundfos A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1714127",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "peoplelink-naval-architect": {
+      "title": "Naval Architect",
+      "company": "PeopleLink",
+      "url": "https://www.jobindex.dk/jobannonce/h1714228",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "sopra-steria-as-senior-fullstack-udvikler-net-eller-java-med": {
+      "title": "Senior fullstack udvikler (.NET eller Java) med stærke konsulentkompetencer",
+      "company": "Sopra Steria A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1714235",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "oj-electronics-as-qa-and-validation-engineer": {
+      "title": "QA and Validation Engineer",
+      "company": "OJ Electronics A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1714256",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "advodan-as-applied-ai-and-workflow-specialist": {
+      "title": "Applied AI and Workflow Specialist",
+      "company": "Advodan A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1721844",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": "2027-01-11",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "epoke-as-kvalitetsansvarlig-qhes-til-epoke-as": {
+      "title": "Kvalitetsansvarlig (QHES) til Epoke A/S",
+      "company": "Epoke A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1722082",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "ringkjoebing-landbobank-nordjyske-bank-private-banking-senio": {
+      "title": "Private Banking-seniorrådgiver til Finanscenter Aalborg",
+      "company": "Ringkjøbing Landbobank – Nordjyske Bank",
+      "url": "https://www.jobindex.dk/jobannonce/h1722088",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "ringkjoebing-landbobank-nordjyske-bank-privatraadgiver-til-r": {
+      "title": "Privatrådgiver til Ringkøbing",
+      "company": "Ringkjøbing Landbobank – Nordjyske Bank",
+      "url": "https://www.jobindex.dk/jobannonce/h1722110",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "syddansk-universitet-dias-fellows-in-accounting-andor-in-fin": {
+      "title": "DIAS Fellows in Accounting and/or in Finance",
+      "company": "Syddansk Universitet",
+      "url": "https://www.jobindex.dk/jobannonce/r14175816",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": "2027-02-24",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "danske-bank-product-owner-with-people-management-responsibil": {
+      "title": "Product Owner with People Management Responsibilities at Danica",
+      "company": "Danske Bank",
+      "url": "https://www.jobindex.dk/jobannonce/r14176041",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": "2027-03-01",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "optomo-founding-gtm-lead": {
+      "title": "Founding GTM Lead",
+      "company": "Optomo",
+      "url": "https://www.jobindex.dk/jobannonce/r14176056",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": "2027-03-01",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "cph-ai-hub-senior-data-platform-engineer-dk": {
+      "title": "Senior Data Platform Engineer - DK",
+      "company": "Cph Ai Hub",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "asset-bridge-web3-engineer-contract-role": {
+      "title": "Web3 Engineer (Contract Role)",
+      "company": "Asset Bridge",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2027-01-01",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "eurowind-energy-as-data-architect-hobro-denmark": {
+      "title": "Data Architect – Hobro, Denmark",
+      "company": "Eurowind Energy A/S",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "talentuch-google-workspace-administrator-based-in-europe-onl": {
+      "title": "Google Workspace Administrator - based in Europe only",
+      "company": "Talentuch",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "puregym-gym-staff-banetorvet-alleroed": {
+      "title": "Gym Staff - Banetorvet, Allerød",
+      "company": "PUREGYM",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "puregym-gym-staff-forum-frederiksberg": {
+      "title": "Gym Staff - Forum, Frederiksberg",
+      "company": "PUREGYM",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "puregym-gym-staff-staalen-herlev": {
+      "title": "Gym Staff - Stålen, Herlev",
+      "company": "PUREGYM",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "danish-crown-as-network-engineer": {
+      "title": "Network Engineer",
+      "company": "DANISH CROWN A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1713767",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "motorstyrelsen-kontorchef-til-oekonomi": {
+      "title": "Kontorchef til Økonomi",
+      "company": "Motorstyrelsen",
+      "url": "https://www.jobindex.dk/jobannonce/h1721419",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-01-04",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "kuehne-nagel-as-integrated-logistics-global-operations-manag": {
+      "title": "Integrated Logistics Global Operations Manager",
+      "company": "Kuehne + Nagel A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1721689",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "lederne-lead-counsel-gdpr-databeskyttelse-og-ai-governance": {
+      "title": "Lead Counsel – GDPR, Databeskyttelse og AI Governance",
+      "company": "Lederne",
+      "url": "https://www.jobindex.dk/jobannonce/h1721915",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-01-08",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "geodis-denmark-as-speditoeraid-relief": {
+      "title": "Speditør/Aid & Relief",
+      "company": "GEODIS Denmark A/S",
+      "url": "https://www.jobindex.dk/jobannonce/h1721985",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "per-private-equity-recruitment-investment-professional-leadi": {
+      "title": "Investment Professional, Leading Buy & Build Private Equity Investor, Copenhagen, Denmark",
+      "company": "PER, Private Equity Recruitment",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "lego-lead-engineer-experience-platforms": {
+      "title": "Lead Engineer - Experience Platforms",
+      "company": "lego",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "devoteam-as-lead-principal-cloud-architect-permanent-contrac": {
+      "title": "Lead / Principal Cloud Architect, Permanent contract",
+      "company": "Devoteam A/S",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "european-payments-initiative-epi-manager-b2b-operations-deli": {
+      "title": "Manager B2B Operations Delivery – Remote-First",
+      "company": "European Payments Initiative (EPI)",
+      "url": "",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": null,
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "safe-secure-as-safe-secure-soeger-en-servicevagt-i-horsens": {
+      "title": "SAFE & SECURE søger en servicevagt i Horsens",
+      "company": "SAFE & SECURE A/S",
+      "url": "https://www.jobindex.dk/jobannonce/r14175539",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-01-14",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "lidl-danmark-ks-salgsleder-30-timer-kalundborg": {
+      "title": "Salgsleder - 30 timer - Kalundborg",
+      "company": "Lidl Danmark K/S",
+      "url": "https://www.jobindex.dk/jobannonce/r14175745",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-02-28",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "lidl-danmark-ks-souschef-fuldtid-roskilde-koebenhavnsvej": {
+      "title": "Souschef - Fuldtid - Roskilde (Københavnsvej)",
+      "company": "Lidl Danmark K/S",
+      "url": "https://www.jobindex.dk/jobannonce/r14175746",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-02-28",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "lidl-danmark-ks-salgsleder-30-timer-vallensbaek": {
+      "title": "Salgsleder - 30 timer - Vallensbæk",
+      "company": "Lidl Danmark K/S",
+      "url": "https://www.jobindex.dk/jobannonce/r14175747",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-02-28",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "lidl-danmark-ks-salgsleder-30-timer-albertslund": {
+      "title": "Salgsleder - 30 timer - Albertslund",
+      "company": "Lidl Danmark K/S",
+      "url": "https://www.jobindex.dk/jobannonce/r14175748",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-02-28",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "lidl-danmark-ks-salgsleder-37-timer-herlev": {
+      "title": "Salgsleder - 37 timer - Herlev",
+      "company": "Lidl Danmark K/S",
+      "url": "https://www.jobindex.dk/jobannonce/r14175749",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-02-28",
+      "status": "new",
+      "source": "gh-actions-cli"
+    },
+    "lidl-danmark-ks-salgsleder-37-timer-gladsaxe-buddingevej-117": {
+      "title": "Salgsleder - 37 timer - Gladsaxe (Buddingevej 117)",
+      "company": "Lidl Danmark K/S",
+      "url": "https://www.jobindex.dk/jobannonce/r14175750",
+      "first_seen": "2027-01-02",
+      "posted_date": "2026-12-31",
+      "deadline": "2027-02-28",
+      "status": "new",
+      "source": "gh-actions-cli"
     }
   }
 }
