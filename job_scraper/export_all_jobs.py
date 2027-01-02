@@ -247,7 +247,8 @@ def main():
         if job_date and job_date < cutoff_date:
             continue
             
-        fit = seen_job_info.get("fit") if "fit" in seen_job_info else assess_fit(title, company, description)
+        raw_fit = seen_job_info.get("fit")
+        fit = raw_fit if raw_fit in ("high", "medium", "low") else assess_fit(title, company, description)
         
         jobs_list.append({
             "key": key,

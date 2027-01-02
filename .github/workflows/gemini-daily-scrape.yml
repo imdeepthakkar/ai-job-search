@@ -200,7 +200,6 @@ jobs:
                           "first_seen": today,
                           "posted_date": (j.get("date") or "")[:10] or None,
                           "deadline": (j.get("deadline") or "")[:10] or None,
-                          "fit": "pending",
                           "status": "new",
                           "source": "gh-actions-cli",
                       }
